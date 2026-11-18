@@ -1,0 +1,61 @@
+{#-
+  CA Gateway pvlist.
+
+  Without a `pvlist` key this renders the historical default (allow all).
+  Service values:
+
+    pvlist:
+      order: "ALLOW, DENY"     # EVALUATION ORDER (default "ALLOW, DENY")
+      default: true            # keep the allow-all [0-9a-zA-Z].* rules (default true)
+      rules:
+        - "RAW.*   DENY"                       # a string is copied verbatim
+        - pattern: "EUAPS_MPS:.*"
+          action: DENY                         # ALLOW (default) | DENY | ALIAS
+          from: ["192.168.104.85"]             # DENY only: client hosts
+          comment: "MPS not writable from X"   # optional, emitted as "# ..."
+        - pattern: "EUAPS:.*:SP"
+          asg: OPERATORS                       # ALLOW/ALIAS: access security group
+          asl: 1                               #   and level (needs asg)
+        - pattern: "OLD:(.*)"
+          action: ALIAS
+          alias: "NEW:\1"                      # ALIAS only: real PV name
+
+  Shorthands: `pvlist: [rules...]` is the same as `pvlist: {rules: [...]}`;
+  `pvlist: |` (a string) replaces the whole file.
+-#}
+{%- macro hosts(h) -%}{{ h if h is string else h | join(' ') }}{%- endmacro -%}
+{%- macro asgasl(r) -%}
+{%- if r.asg %} {{ r.asg }}{% if r.asl is defined %} {{ r.asl }}{% endif %}{% endif -%}
+{%- endmacro -%}
+{%- if pvlist is defined and pvlist is string -%}
+{{ pvlist }}
+{% else -%}
+{%- set cfg = pvlist if (pvlist is defined and pvlist is mapping) else {'rules': (pvlist if (pvlist is defined and pvlist) else [])} -%}
+# See /EPICS/extensions/src/gateway/GATEWAY.pvlist for more detailed example
+
+EVALUATION ORDER {{ cfg.order | default('ALLOW, DENY') }}
+{% if cfg.default | default(true) %}
+[0-9].*          ALLOW
+[a-z].*          ALLOW
+[A-Z].*          ALLOW
+{% endif -%}
+{%- if cfg.rules %}
+{% for r in cfg.rules -%}
+{%- if r is string -%}
+{{ r }}
+{% else -%}
+{%- set action = (r.action | default('ALLOW')) | upper -%}
+{%- if r.comment -%}
+# {{ r.comment }}
+{% endif -%}
+{%- if action == 'DENY' -%}
+{{ "%-16s" | format(r.pattern) }} DENY{% if r.from %} FROM {{ hosts(r.from) }}{% endif %}
+{% elif action == 'ALIAS' -%}
+{{ "%-16s" | format(r.pattern) }} ALIAS {{ r.alias }}{{ asgasl(r) }}
+{% else -%}
+{{ "%-16s" | format(r.pattern) }} ALLOW{{ asgasl(r) }}
+{% endif -%}
+{%- endif -%}
+{%- endfor -%}
+{%- endif -%}
+{%- endif %}

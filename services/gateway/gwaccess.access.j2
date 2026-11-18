@@ -1,0 +1,87 @@
+{#-
+  CA Gateway access security file (EPICS ACF syntax).
+
+  Without a `gwaccess` key this renders the historical default: one DEFAULT
+  group with read/write for everyone. Service values:
+
+    gwaccess:
+      uag:                              # user access groups
+        operators: [op1, op2]
+      hag:                              # host access groups
+        mps_hosts: ["192.168.104.85"]
+      asg:                              # access security groups
+        DEFAULT:                        # a list of rules ...
+          - { level: 1, access: READ }
+          - { level: 1, access: WRITE, uag: operators, trapwrite: true }
+        MPS:                            # ... or inputs + rules
+          inp:
+            A: "EUAPS:MPS:ENABLE"
+          rules:
+            - { level: 1, access: READ }
+            - { level: 1, access: WRITE, hag: [mps_hosts], calc: "A=1" }
+        READONLY:
+          - "RULE(1,READ)"              # a string is copied verbatim
+      raw: |                            # optional text appended at the end
+        ...
+
+  Rule fields: level (default 1), access READ|WRITE|NONE (default READ),
+  trapwrite (bool), uag / hag (name or list of names), calc (string).
+  If `asg` has no DEFAULT group, the read/write-for-all DEFAULT is added, so
+  PVs not mapped to a group in the pvlist keep today's behaviour.
+  Groups are referenced from the pvlist with `asg:` / `asl:` on a rule.
+  `gwaccess: |` (a string) replaces the whole file.
+-#}
+{%- macro names(n) -%}{{ n if n is string else n | join(', ') }}{%- endmacro -%}
+{%- macro rule(r) -%}
+{%- if r is string -%}
+{{ '   ' ~ r }}
+{% else -%}
+{%- set conds = r.uag or r.hag or r.calc -%}
+{{ '   ' }}RULE({{ r.level | default(1) }},{{ (r.access | default('READ')) | upper }}{% if r.trapwrite %},TRAPWRITE{% endif %}){% if conds %} {
+{%- if r.uag %}
+      UAG({{ names(r.uag) }})
+{%- endif %}
+{%- if r.hag %}
+      HAG({{ names(r.hag) }})
+{%- endif %}
+{%- if r.calc %}
+      CALC("{{ r.calc }}")
+{%- endif %}
+   }{% endif %}
+{% endif -%}
+{%- endmacro -%}
+{%- macro group(name, g) -%}
+ASG({{ name }}) {
+{% if g is mapping -%}
+{%- for k, pv in (g.inp | default({})).items() -%}
+{{ '   ' }}INP{{ k | upper }}("{{ pv }}")
+{% endfor -%}
+{%- for r in g.rules | default([]) %}{{ rule(r) }}{% endfor -%}
+{%- else -%}
+{%- for r in g %}{{ rule(r) }}{% endfor -%}
+{%- endif -%}
+}
+{% endmacro -%}
+{%- if gwaccess is defined and gwaccess is string -%}
+{{ gwaccess }}
+{% else -%}
+{%- set cfg = gwaccess if (gwaccess is defined and gwaccess is mapping) else {} -%}
+{%- set asgs = cfg.asg | default({}) -%}
+{%- for name, members in (cfg.uag | default({})).items() -%}
+UAG({{ name }}) { {{ names(members) }} }
+{% endfor -%}
+{%- for name, members in (cfg.hag | default({})).items() -%}
+HAG({{ name }}) { {{ names(members) }} }
+{% endfor -%}
+{%- if 'DEFAULT' in asgs -%}
+{{ group('DEFAULT', asgs['DEFAULT']) }}
+{%- else -%}
+{{ group('DEFAULT', ['RULE(1,READ)', 'RULE(1,WRITE)']) }}
+{%- endif -%}
+{%- for name, g in asgs.items() if name != 'DEFAULT' -%}
+{{ group(name, g) }}
+{%- endfor -%}
+{%- if cfg.raw %}
+{{ cfg.raw }}
+{%- endif -%}
+{%- endif %}
