@@ -1,0 +1,19 @@
+###############################################################################
+#                           Average sum
+###############################################################################
+# FA data derived average SUM monitor output is a value: [avgsum]
+# avgsum            average SUM value on FA dta stream
+#
+
+record(longin, "$(DEVICE)AVGSUM_MONITOR") {
+	field(SCAN, "I/O Intr")
+	field(DTYP, "asynUInt32Digital")
+	field(INP, "@asynMask($(PORT), 900, 0x1, 1.0)")
+	field(PINI, "YES")
+	field(FLNK, "$(DEVICE)AVGSUM_FINISHED_MONITOR PP")
+}
+
+record(calc, "$(DEVICE)AVGSUM_FINISHED_MONITOR") {
+	field(CALC, "A+1")
+	field(INPA, "$(DEVICE)AVGSUM_FINISHED_MONITOR PP")
+}

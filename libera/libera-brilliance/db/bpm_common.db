@@ -1,0 +1,100 @@
+# Common BPM interface for libera-brilliance (see ../README.md).
+# The vendor (driver 2.00) libera_sa.template / libera_adc.template have no short names,
+# so they are added here with the same names as libera-sppp:
+#   $(P):X, :Y, :SUM, :A, :B, :C, :D, :Q   <- $(DEVICE)SA:SA_*_MONITOR
+#   $(P):A_RAW .. :D_RAW                    <- $(DEVICE)ADC:ADC_*_MONITOR
+# X_BUF/Y_BUF/SUM_BUF keep the last NSAM SA samples
+# (compress circular buffer: NUSE valid samples, OFF next slot).
+
+record(ai, "$(P):X") {
+	field(INP, "$(DEVICE)SA:SA_X_MONITOR CP")
+	field(DESC, "Position X")
+	field(EGU, "nm")
+}
+
+record(ai, "$(P):Y") {
+	field(INP, "$(DEVICE)SA:SA_Y_MONITOR CP")
+	field(DESC, "Position Y")
+	field(EGU, "nm")
+}
+
+record(ai, "$(P):SUM") {
+	field(INP, "$(DEVICE)SA:SA_SUM_MONITOR CP")
+	field(DESC, "Sum of signals")
+}
+
+record(ai, "$(P):Q") {
+	field(INP, "$(DEVICE)SA:SA_Q_MONITOR CP")
+	field(DESC, "Quality factor")
+}
+
+record(ai, "$(P):A") {
+	field(INP, "$(DEVICE)SA:SA_A_MONITOR CP")
+	field(DESC, "Amplitude A")
+}
+
+record(ai, "$(P):B") {
+	field(INP, "$(DEVICE)SA:SA_B_MONITOR CP")
+	field(DESC, "Amplitude B")
+}
+
+record(ai, "$(P):C") {
+	field(INP, "$(DEVICE)SA:SA_C_MONITOR CP")
+	field(DESC, "Amplitude C")
+}
+
+record(ai, "$(P):D") {
+	field(INP, "$(DEVICE)SA:SA_D_MONITOR CP")
+	field(DESC, "Amplitude D")
+}
+
+record(waveform, "$(P):A_RAW") {
+	field(INP, "$(DEVICE)ADC:ADC_A_MONITOR CP")
+	field(DESC, "ADC A data")
+	field(FTVL, "LONG")
+	field(NELM, "1024")
+}
+
+record(waveform, "$(P):B_RAW") {
+	field(INP, "$(DEVICE)ADC:ADC_B_MONITOR CP")
+	field(DESC, "ADC B data")
+	field(FTVL, "LONG")
+	field(NELM, "1024")
+}
+
+record(waveform, "$(P):C_RAW") {
+	field(INP, "$(DEVICE)ADC:ADC_C_MONITOR CP")
+	field(DESC, "ADC C data")
+	field(FTVL, "LONG")
+	field(NELM, "1024")
+}
+
+record(waveform, "$(P):D_RAW") {
+	field(INP, "$(DEVICE)ADC:ADC_D_MONITOR CP")
+	field(DESC, "ADC D data")
+	field(FTVL, "LONG")
+	field(NELM, "1024")
+}
+
+record(compress, "$(P):X_BUF") {
+	field(DESC, "X SA history")
+	field(INP, "$(P):X CP")
+	field(ALG, "Circular Buffer")
+	field(NSAM, "$(NSAM)")
+	field(EGU, "nm")
+}
+
+record(compress, "$(P):Y_BUF") {
+	field(DESC, "Y SA history")
+	field(INP, "$(P):Y CP")
+	field(ALG, "Circular Buffer")
+	field(NSAM, "$(NSAM)")
+	field(EGU, "nm")
+}
+
+record(compress, "$(P):SUM_BUF") {
+	field(DESC, "Sum SA history")
+	field(INP, "$(P):SUM CP")
+	field(ALG, "Circular Buffer")
+	field(NSAM, "$(NSAM)")
+}

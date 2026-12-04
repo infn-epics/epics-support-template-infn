@@ -1,0 +1,71 @@
+#!{{ iocbin | default("/opt/epics-libera/bin/linux-arm/libera") }}
+{#- Libera Brilliance, Instrumentation Technologies EPICS driver 2.00 (see RELEASE_NOTES).
+    Optional ports (default: as the vendor st.cmd): adcsp, adccw, pm, avgsum (true/false),
+    dd: list of Data on Demand ports {name, nelm, raw, dec, ignore_trig}. -#}
+{% set FA_BUFFER = 8192 %}
+{% set ADC_BUFFER = 1024 %}
+{% set dd_ports = dd | default([
+    {"name": "DD1", "nelm": 1000, "dec": 64},
+    {"name": "DD2", "nelm": 10000, "raw": 1},
+    {"name": "DD3", "nelm": 30000},
+    {"name": "DD4", "nelm": 400000, "ignore_trig": 1}]) %}
+
+epicsEnvSet(ARCH,"linux-arm")
+epicsEnvSet(IOC,"{{iocname}}")
+epicsEnvSet(TOP,"{{ioctop}}")
+epicsEnvSet(EPICS_BASE,"/opt/epics-libera")
+cd ${TOP}
+
+## Register all support components
+dbLoadDatabase("dbd/liberaSupport.dbd",0,0)
+liberaSupport_registerRecordDeviceDriver(pdbbase)
+
+### PORT INITIALIZATION
+# liberaInit(port, type, raw, nelm, decimation, ignore_trigger, ?)
+
+# Environment port
+liberaInit("ENV","ENV", "0", "0", "0", "0", "1")
+
+# Fast Application port reading/writing {{ FA_BUFFER }} samples
+liberaInit("FA","FA", "0", "{{ FA_BUFFER }}", "0", "0", "1")
+
+# ADC port reading {{ ADC_BUFFER }} samples
+liberaInit("ADC","ADC", "0", "{{ ADC_BUFFER }}", "0", "0", "1")
+{% if adcsp | default(true) %}
+# ADC single pass port reading {{ ADC_BUFFER }} samples
+liberaInit("ADCSP","ADCSP", "0", "{{ ADC_BUFFER }}", "0", "0", "1")
+{% endif %}
+{%- if adccw | default(true) %}
+# ADC continuous wave port reading {{ ADC_BUFFER }} samples
+liberaInit("ADCCW","ADCCW", "0", "{{ ADC_BUFFER }}", "0", "0", "1")
+{% endif %}
+{%- if pm | default(true) %}
+# Post Mortem port reading 16000 samples
+liberaInit("PM","PM", "0", "16000", "0", "0", "1")
+{% endif %}
+{%- for d in dd_ports %}
+# Data on Demand port {{ d.name }} reading {{ d.nelm }} samples
+liberaInit("{{ d.name }}","DD", "{{ d.raw | default(0) }}", "{{ d.nelm }}", "{{ d.dec | default(0) }}", "{{ d.ignore_trig | default(0) }}", "1")
+{% endfor %}
+{%- if avgsum | default(true) %}
+# Average sum port
+liberaInit("AVGSUM","AVGSUM", "0", "1", "0", "0", "1")
+{% endif %}
+# Slow Acquisition port
+liberaInit("SA","SA", "0", "0", "0", "0", "1")
+
+#asynSetTraceMask("SA",0,0x1f)
+#asynSetTraceIOMask("SA",0,0x7)
+
+## Load record instances
+cd db
+dbLoadTemplate("libera.substitutions")
+
+cd ${TOP}
+iocInit()
+{%- for param in iocinit | default([]) %}
+dbpf("{{iocprefix}}:{{param.name}}","{{param.value}}")
+{%- endfor %}
+
+dbl > {{config_dir}}/pvlist.txt
+dbl

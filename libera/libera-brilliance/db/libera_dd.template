@@ -1,0 +1,150 @@
+###############################################################################
+#                                  DD
+###############################################################################
+# DD monitor output is a matrix: [Va Vb Vc Vd X Y Q SUM]
+# Va .. Vd            amplitudes
+# X, Y, Q, SUM        calculated positions and factors
+#
+
+record(bi, "$(DEVICE)DD_MONITOR") {
+	field(SCAN, "I/O Intr")
+	field(DTYP, "asynUInt32Digital")
+	field(FLNK, "$(DEVICE)DD_$(WF1)_MONITOR PP")
+	field(INP, "@asynMask($(PORT), 100, 0x1, 1.0)")
+}
+
+record(waveform, "$(DEVICE)DD_$(WF1)_MONITOR") {
+	field(DESC, "Data for $(WF1)")
+	field(DTYP, "asynInt32ArrayIn")
+	field(INP, "@asyn($(PORT), 100)")
+	field(NELM, "$(NELM)")
+	field(FTVL, "LONG")
+	field(FLNK, "$(DEVICE)DD_$(WF2)_MONITOR PP")
+}
+
+record(waveform, "$(DEVICE)DD_$(WF2)_MONITOR") {
+	field(DESC, "Data for $(WF2)")
+	field(DTYP, "asynInt32ArrayIn")
+	field(INP, "@asyn($(PORT), 101)")
+	field(NELM, "$(NELM)")
+	field(FTVL, "LONG")
+	field(FLNK, "$(DEVICE)DD_$(WF3)_MONITOR PP")
+}
+
+record(waveform, "$(DEVICE)DD_$(WF3)_MONITOR") {
+	field(DESC, "Data for $(WF3)")
+	field(DTYP, "asynInt32ArrayIn")
+	field(INP, "@asyn($(PORT), 102)")
+	field(NELM, "$(NELM)")
+	field(FTVL, "LONG")
+	field(FLNK, "$(DEVICE)DD_$(WF4)_MONITOR PP")
+}
+
+record(waveform, "$(DEVICE)DD_$(WF4)_MONITOR") {
+	field(DESC, "Data for $(WF4)")
+	field(DTYP, "asynInt32ArrayIn")
+	field(INP, "@asyn($(PORT), 103)")
+	field(NELM, "$(NELM)")
+	field(FTVL, "LONG")
+	field(FLNK, "$(DEVICE)DD_$(WF5)_MONITOR PP")
+}
+
+record(waveform, "$(DEVICE)DD_$(WF5)_MONITOR") {
+	field(DESC, "Data for $(WF5)")
+	field(DTYP, "asynInt32ArrayIn")
+	field(INP, "@asyn($(PORT), 104)")
+	field(NELM, "$(NELM)")
+	field(FTVL, "LONG")
+	field(FLNK, "$(DEVICE)DD_$(WF6)_MONITOR PP")
+}
+
+record(waveform, "$(DEVICE)DD_$(WF6)_MONITOR") {
+	field(DESC, "Data for $(WF6)")
+	field(DTYP, "asynInt32ArrayIn")
+	field(INP, "@asyn($(PORT), 105)")
+	field(NELM, "$(NELM)")
+	field(FTVL, "LONG")
+	field(FLNK, "$(DEVICE)DD_$(WF7)_MONITOR PP")
+}
+
+record(waveform, "$(DEVICE)DD_$(WF7)_MONITOR") {
+	field(DESC, "Data for $(WF7)")
+	field(DTYP, "asynInt32ArrayIn")
+	field(INP, "@asyn($(PORT), 106)")
+	field(NELM, "$(NELM)")
+	field(FTVL, "LONG")
+	field(FLNK, "$(DEVICE)DD_$(WF8)_MONITOR PP")
+}
+
+record(waveform, "$(DEVICE)DD_$(WF8)_MONITOR") {
+	field(DESC, "Data for $(WF8)")
+	field(DTYP, "asynInt32ArrayIn")
+	field(INP, "@asyn($(PORT), 107)")
+	field(NELM, "$(NELM)")
+	field(FTVL, "LONG")
+	field(FLNK, "$(DEVICE)DD_FINISHED_MONITOR PP")
+}
+
+record(calc, "$(DEVICE)DD_FINISHED_MONITOR") {
+	field(CALC, "A+1")
+	field(INPA, "$(DEVICE)DD_FINISHED_MONITOR PP")
+}
+
+record(stringin, "$(DEVICE)DD_MT_MONITOR") {
+	field(DESC, "DD machine time")
+	field(SCAN, "I/O Intr")
+	field(DTYP, "asynOctetRead")
+	field(INP, "@asyn($(PORT), 108)")
+}
+
+record(stringin, "$(DEVICE)DD_ST_MONITOR") {
+	field(DESC, "DD system time")
+	field(SCAN, "I/O Intr")
+	field(DTYP, "asynOctetRead")
+	field(INP, "@asyn($(PORT), 109)")
+}
+
+record(bo, "$(DEVICE)DD_REQUEST_CMD") {
+	field(DESC, "DD request data")
+	field(DTYP, "asynUInt32Digital")
+	field(OUT, "@asynMask($(PORT), 113, 0x1, 1.0)")
+	field(ZNAM, "Request DD data")
+	field(ONAM, "Request DD data")
+}
+
+record(bo, "$(DEVICE)DD_IGNORE_TRIG_SP") {
+	field(DESC, "DD request data")
+	field(DTYP, "asynUInt32Digital")
+	field(OUT, "@asynMask($(PORT), 115, 0x01, 1.0)")
+	field(ZNAM, "Trigger Allowed")
+	field(ONAM, "Trigger Ignored")
+	#field(UDF, "0")
+}
+
+record(mbbo, "$(DEVICE)DD_SEEK_POINT_SP") {
+	field(DTYP, "asynInt32")
+	field(OUT, "@asyn($(PORT), 116)")
+	field(ZRVL, "0")
+	field(ONVL, "1")
+	field(TWVL, "2")
+	field(ZRST, "Trigger")
+	field(ONST, "MT")
+	field(TWST, "ST")
+}
+
+record(stringout, "$(DEVICE)DD_MT_OFFSET_SP") {
+	field(DTYP, "asynOctetWrite")
+	field(OUT, "@asyn($(PORT), 117)")
+}
+
+record(stringout, "$(DEVICE)DD_ST_OFFSET_SP") {
+	field(DTYP, "asynOctetWrite")
+	field(OUT, "@asyn($(PORT), 118)")
+}
+
+record(bo, "$(DEVICE)DD_ON_NEXT_TRIG_CMD") {
+	field(DTYP, "asynUInt32Digital")
+	field(OUT, "@asynMask($(PORT), 119, 0x1, 1.0)")
+	field(ZNAM, "Acquire many")
+	field(ONAM, "Acquire once")
+}

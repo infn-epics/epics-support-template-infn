@@ -1,0 +1,959 @@
+###############################################################################
+#                        General environment PVs
+###############################################################################
+# ENV monitor output is a single value.
+#
+
+record(longin, "$(DEVICE)ENV_KX_MONITOR") {
+	field(SCAN, "I/O Intr")
+	field(DTYP, "asynInt32")
+	field(INP, "@asyn($(PORT), 700)")
+	field(PINI, "YES")
+}
+
+record(longout, "$(DEVICE)ENV_KX_SP") {
+	field(DTYP, "asynInt32")
+	field(OUT, "@asyn($(PORT), 700)")
+}
+
+record(longin, "$(DEVICE)ENV_KY_MONITOR") {
+	field(SCAN, "I/O Intr")
+	field(DTYP, "asynInt32")
+	field(INP, "@asyn($(PORT), 701)")
+	field(PINI, "YES")
+}
+
+record(longout, "$(DEVICE)ENV_KY_SP") {
+	field(DTYP, "asynInt32")
+	field(OUT, "@asyn($(PORT), 701)")
+}
+
+record(longin, "$(DEVICE)ENV_X_OFFSET_MONITOR") {
+	field(SCAN, "I/O Intr")
+	field(DTYP, "asynInt32")
+	field(INP, "@asyn($(PORT), 702)")
+	field(PINI, "YES")
+}
+
+record(longout, "$(DEVICE)ENV_X_OFFSET_SP") {
+	field(DTYP, "asynInt32")
+	field(OUT, "@asyn($(PORT), 702)")
+}
+
+record(longin, "$(DEVICE)ENV_Y_OFFSET_MONITOR") {
+	field(SCAN, "I/O Intr")
+	field(DTYP, "asynInt32")
+	field(INP, "@asyn($(PORT), 703)")
+	field(PINI, "YES")
+}
+
+record(longout, "$(DEVICE)ENV_Y_OFFSET_SP") {
+	field(DTYP, "asynInt32")
+	field(OUT, "@asyn($(PORT), 703)")
+}
+
+record(longin, "$(DEVICE)ENV_Q_OFFSET_MONITOR") {
+	field(SCAN, "I/O Intr")
+	field(DTYP, "asynInt32")
+	field(INP, "@asyn($(PORT), 704)")
+	field(PINI, "YES")
+}
+
+record(longout, "$(DEVICE)ENV_Q_OFFSET_SP") {
+	field(DTYP, "asynInt32")
+	field(OUT, "@asyn($(PORT), 704)")
+}
+
+record(longin, "$(DEVICE)ENV_ILK_X_LOW_MONITOR") {
+	field(SCAN, "I/O Intr")
+	field(DTYP, "asynInt32")
+	field(INP, "@asyn($(PORT), 705)")
+	field(PINI, "YES")
+}
+
+record(longout, "$(DEVICE)ENV_ILK_X_LOW_SP") {
+	field(DTYP, "asynInt32")
+	field(OUT, "@asyn($(PORT), 705)")
+}
+
+record(longin, "$(DEVICE)ENV_ILK_X_HIGH_MONITOR") {
+	field(SCAN, "I/O Intr")
+	field(DTYP, "asynInt32")
+	field(INP, "@asyn($(PORT), 706)")
+	field(PINI, "YES")
+}
+
+record(longout, "$(DEVICE)ENV_ILK_X_HIGH_SP") {
+	field(DTYP, "asynInt32")
+	field(OUT, "@asyn($(PORT), 706)")
+}
+
+record(longin, "$(DEVICE)ENV_ILK_Y_LOW_MONITOR") {
+	field(SCAN, "I/O Intr")
+	field(DTYP, "asynInt32")
+	field(INP, "@asyn($(PORT), 707)")
+	field(PINI, "YES")
+}
+
+record(longout, "$(DEVICE)ENV_ILK_Y_LOW_SP") {
+	field(DTYP, "asynInt32")
+	field(OUT, "@asyn($(PORT), 707)")
+}
+
+record(longin, "$(DEVICE)ENV_ILK_Y_HIGH_MONITOR") {
+	field(SCAN, "I/O Intr")
+	field(DTYP, "asynInt32")
+	field(INP, "@asyn($(PORT), 708)")
+	field(PINI, "YES")
+}
+
+record(longout, "$(DEVICE)ENV_ILK_Y_HIGH_SP") {
+	field(DTYP, "asynInt32")
+	field(OUT, "@asyn($(PORT), 708)")
+}
+
+record(longin, "$(DEVICE)ENV_SWITCHES_MONITOR") {
+	field(SCAN, "I/O Intr")
+	field(DTYP, "asynInt32")
+	field(INP, "@asyn($(PORT), 709)")
+	field(PINI, "YES")
+}
+
+record(longout, "$(DEVICE)ENV_SWITCHES_SP") {
+	field(DESC, "Available switch modes")
+	field(DTYP, "asynInt32")
+	field(OUT, "@asyn($(PORT), 709)")
+	field(DRVH, "255")
+	field(DRVL, "0")
+}
+
+record(mbbiDirect, "$(DEVICE)ENV_ERROR_MONITOR") {
+	field(DTYP, "asynUInt32Digital")
+	field(SCAN, "I/O Intr")
+	field(INP, "@asynMask($(PORT), 711, 0x7, 1.0)")
+	field(FLNK, "$(DEVICE)ENV_DDFPGA_ERR_MONITOR")
+	field(NOBT, "3")
+	field(PINI, "YES")
+}
+
+record(stringout, "$(DEVICE)ENV_SETMT_SP") {
+	field(DTYP, "asynOctetWrite")
+	field(OUT, "@asyn($(PORT), 712)")
+}
+
+record(stringout, "$(DEVICE)ENV_SETST_SP") {
+	field(DTYP, "asynOctetWrite")
+	field(OUT, "@asyn($(PORT), 713)")
+}
+
+record(bo, "$(DEVICE)ENV_COMMIT_MT_CMD") {
+	field(DTYP, "asynUInt32Digital")
+	field(OUT, "@asynMask($(PORT), 714, 0x1, 1.0)")
+}
+
+record(bo, "$(DEVICE)ENV_COMMIT_ST_CMD") {
+	field(DTYP, "asynUInt32Digital")
+	field(OUT, "@asynMask($(PORT), 715, 0x1, 1.0)")
+}
+
+record(bo, "$(DEVICE)ENV_COMMIT_MTST_CMD") {
+	field(DTYP, "asynUInt32Digital")
+	field(OUT, "@asynMask($(PORT), 716, 0x1, 1.0)")
+}
+
+record(ai, "$(DEVICE)ENV_FRONT_VENT_CONF_MONITOR") {
+	field(SCAN, "10 second")
+	field(PINI, "YES")
+	field(DTYP, "asynInt32")
+	field(INP, "@asyn($(PORT), 717)")
+}
+
+record(ai, "$(DEVICE)ENV_FRONT_VENT_ACT_MONITOR") {
+	field(SCAN, "10 second")
+	field(PINI, "YES")
+	field(DTYP, "asynInt32")
+	field(INP, "@asyn($(PORT), 718)")
+}
+
+record(ai, "$(DEVICE)ENV_BACK_VENT_CONF_MONITOR") {
+	field(SCAN, "10 second")
+	field(PINI, "YES")
+	field(DTYP, "asynInt32")
+	field(INP, "@asyn($(PORT), 719)")
+}
+
+record(ai, "$(DEVICE)ENV_BACK_VENT_ACT_MONITOR") {
+	field(SCAN, "10 second")
+	field(PINI, "YES")
+	field(DTYP, "asynInt32")
+	field(INP, "@asyn($(PORT), 720)")
+}
+
+record(ai, "$(DEVICE)ENV_TEMP_MAX_MONITOR") {
+	field(SCAN, "10 second")
+	field(DTYP, "asynInt32")
+	field(INP, "@asyn($(PORT), 721)")
+}
+
+record(ai, "$(DEVICE)ENV_TEMP_MIN_MONITOR") {
+	field(SCAN, "10 second")
+	field(DTYP, "asynInt32")
+	field(INP, "@asyn($(PORT), 722)")
+}
+
+record(ai, "$(DEVICE)ENV_TEMP_MONITOR") {
+	field(SCAN, "10 second")
+	field(PINI, "YES")
+	field(DTYP, "asynInt32")
+	field(INP, "@asyn($(PORT), 723)")
+}
+
+record(longin, "$(DEVICE)ENV_GAIN_MONITOR") {
+	field(SCAN, "1 second")
+	field(DTYP, "asynInt32")
+	field(INP, "@asyn($(PORT), 724)")
+	field(PINI, "YES")
+}
+
+record(longout, "$(DEVICE)ENV_GAIN_SP") {
+	field(DTYP, "asynInt32")
+	field(OUT, "@asyn($(PORT), 724)")
+}
+
+record(mbbi, "$(DEVICE)ENV_AGC_MONITOR") {
+	field(SCAN, "I/O Intr")
+	field(DTYP, "asynInt32")
+	field(INP, "@asyn($(PORT), 725, 1.0)")
+	field(ZRVL, "0")
+	field(ONVL, "1")
+	field(ZRST, "MANUAL")
+	field(ONST, "AUTO")
+	field(PINI, "YES")
+}
+
+record(mbbo, "$(DEVICE)ENV_AGC_SP") {
+	field(ZRVL, "0")
+	field(ONVL, "1")
+	field(ZRST, "MANUAL")
+	field(ONST, "AUTO")
+	field(DTYP, "asynInt32")
+	field(OUT, "@asyn($(PORT), 725)")
+}
+
+record(mbbi, "$(DEVICE)ENV_DSC_MONITOR") {
+	field(SCAN, "I/O Intr")
+	field(DTYP, "asynInt32")
+	field(INP, "@asyn($(PORT), 726, 1.0)")
+	field(ZRVL, "0")
+	field(ONVL, "1")
+	field(TWVL, "2")
+	field(THVL, "3")
+	field(ZRST, "OFF")
+	field(ONST, "AUTO")
+	field(TWST, "DEFAULT")
+	field(THST, "LAST_GOOD")
+	field(FRST, "CUSTOM")
+	field(PINI, "YES")
+}
+
+record(mbbo, "$(DEVICE)ENV_DSC_SP") {
+	field(ZRVL, "0")
+	field(ONVL, "1")
+	field(TWVL, "2")
+	field(THVL, "3")
+	field(ZRST, "OFF")
+	field(ONST, "AUTO")
+	field(TWST, "DEFAULT")
+	field(THST, "LAST_GOOD")
+	field(FRST, "CUSTOM")
+	field(DTYP, "asynInt32")
+	field(OUT, "@asyn($(PORT), 726)")
+}
+
+record(mbbi, "$(DEVICE)ENV_ILK_MODE_MONITOR") {
+	field(SCAN, "I/O Intr")
+	field(DTYP, "asynInt32")
+	field(ZRVL, "0")
+	field(ONVL, "1")
+	field(TWVL, "2")
+	field(THVL, "3")
+	field(ZRST, "DISABLE")
+	field(ONST, "ENABLE")
+	field(TWST, "NULL")
+	field(THST, "ENABLE_GD")
+	field(INP, "@asyn($(PORT), 727)")
+	field(PINI, "YES")
+}
+
+record(mbbo, "$(DEVICE)ENV_ILK_MODE_SP") {
+	field(DTYP, "asynInt32")
+	field(OUT, "@asyn($(PORT), 727)")
+	field(ZRVL, "0")
+	field(ONVL, "1")
+	field(TWVL, "2")
+	field(THVL, "3")
+	field(ZRST, "DISABLE")
+	field(ONST, "ENABLE")
+	field(TWST, "NULL")
+	field(THST, "ENABLE_GD")
+}
+
+record(longin, "$(DEVICE)ENV_ILK_OF_LIMIT_MONITOR") {
+	field(SCAN, "I/O Intr")
+	field(DTYP, "asynInt32")
+	field(INP, "@asyn($(PORT), 728)")
+	field(PINI, "YES")
+}
+
+record(longout, "$(DEVICE)ENV_ILK_OF_LIMIT_SP") {
+	field(DTYP, "asynInt32")
+	field(OUT, "@asyn($(PORT), 728)")
+}
+
+record(longin, "$(DEVICE)ENV_ILK_OF_DUR_MONITOR") {
+	field(SCAN, "I/O Intr")
+	field(DTYP, "asynInt32")
+	field(INP, "@asyn($(PORT), 729)")
+	field(PINI, "YES")
+}
+
+record(longout, "$(DEVICE)ENV_ILK_OF_DUR_SP") {
+	field(DTYP, "asynInt32")
+	field(OUT, "@asyn($(PORT), 729)")
+}
+
+record(longin, "$(DEVICE)ENV_ILK_GAIN_LIMIT_MONITOR") {
+	field(SCAN, "I/O Intr")
+	field(DTYP, "asynInt32")
+	field(INP, "@asyn($(PORT), 730)")
+	field(PINI, "YES")
+}
+
+record(longout, "$(DEVICE)ENV_ILK_GAIN_LIMIT_SP") {
+	field(DTYP, "asynInt32")
+	field(OUT, "@asyn($(PORT), 730)")
+}
+
+record(bi, "$(DEVICE)ENV_INTERLOCK_MONITOR") {
+	field(SCAN, "I/O Intr")
+	field(DTYP, "asynUInt32Digital")
+	field(INP, "@asynMask($(PORT), 731, 0x1, 1.0)")
+	field(ZNAM, "NO INTERLOCK")
+	field(ONAM, "INTERLOCK")
+	field(PINI, "YES")
+}
+
+record(bo, "$(DEVICE)ENV_INTERLOCK_CLEAR_CMD") {
+	field(DTYP, "asynUInt32Digital")
+	field(OUT, "@asynMask($(PORT), 732, 0x1, 1.0)")
+}
+
+record(bo, "$(DEVICE)ENV_SET_INTERLOCK_PARAM_CMD") {
+	field(DESC, "Sets ILK parameters")
+	field(DTYP, "asynUInt32Digital")
+	field(OUT, "@asynMask($(PORT), 733, 0x1, 1.0)")
+}
+
+record(stringout, "$(DEVICE)ENV_SETMTPHASE_SP") {
+	field(DTYP, "asynOctetWrite")
+	field(OUT, "@asyn($(PORT), 734)")
+}
+
+record(longin, "$(DEVICE)ENV_ILK_STATUS_MONITOR") {
+	field(SCAN, "I/O Intr")
+	field(DTYP, "asynInt32")
+	field(INP, "@asyn($(PORT), 735)")
+	field(PINI, "YES")
+}
+
+record(longout, "$(DEVICE)ENV_ILK_STATUS_SP") {
+	field(DTYP, "asynInt32")
+	field(OUT, "@asyn($(PORT), 735)")
+}
+
+record(longin, "$(DEVICE)ENV_EXTSWITCH_MONITOR") {
+	field(SCAN, "I/O Intr")
+	field(DTYP, "asynInt32")
+	field(INP, "@asyn($(PORT), 736)")
+	field(PINI, "YES")
+}
+
+record(longout, "$(DEVICE)ENV_EXTSWITCH_SP") {
+	field(DTYP, "asynInt32")
+	field(OUT, "@asyn($(PORT), 736)")
+}
+
+record(longin, "$(DEVICE)ENV_SWDELAY_MONITOR") {
+	field(SCAN, "I/O Intr")
+	field(DTYP, "asynInt32")
+	field(INP, "@asyn($(PORT), 737)")
+	field(PINI, "YES")
+}
+
+record(longout, "$(DEVICE)ENV_SWDELAY_SP") {
+	field(DTYP, "asynInt32")
+	field(OUT, "@asyn($(PORT), 737)")
+}
+
+record(longin, "$(DEVICE)ENV_PMOFFSET_MONITOR") {
+	field(SCAN, "I/O Intr")
+	field(DTYP, "asynInt32")
+	field(INP, "@asyn($(PORT), 738)")
+	field(PINI, "YES")
+}
+
+record(longout, "$(DEVICE)ENV_PMOFFSET_SP") {
+	field(DTYP, "asynInt32")
+	field(OUT, "@asyn($(PORT), 738)")
+}
+
+record(longin, "$(DEVICE)ENV_TRIGDELAY_MONITOR") {
+	field(SCAN, "I/O Intr")
+	field(DTYP, "asynInt32")
+	field(INP, "@asyn($(PORT), 739)")
+	field(PINI, "YES")
+}
+
+record(longout, "$(DEVICE)ENV_TRIGDELAY_SP") {
+	field(DTYP, "asynInt32")
+	field(OUT, "@asyn($(PORT), 739)")
+}
+
+record(longin, "$(DEVICE)ENV_DDC_MAFLENGTH_MONITOR") {
+	field(SCAN, "I/O Intr")
+	field(DTYP, "asynInt32")
+	field(INP, "@asyn($(PORT), 740)")
+	field(PINI, "YES")
+}
+
+record(longout, "$(DEVICE)ENV_DDC_MAFLENGTH_SP") {
+	field(DTYP, "asynInt32")
+	field(OUT, "@asyn($(PORT), 740)")
+}
+
+record(longin, "$(DEVICE)ENV_DDC_MAFDELAY_MONITOR") {
+	field(SCAN, "I/O Intr")
+	field(DTYP, "asynInt32")
+	field(INP, "@asyn($(PORT), 741)")
+	field(PINI, "YES")
+}
+
+record(longout, "$(DEVICE)ENV_DDC_MAFDELAY_SP") {
+	field(DTYP, "asynInt32")
+	field(OUT, "@asyn($(PORT), 741)")
+}
+
+#! PLL configuration parameters
+
+record(longin, "$(DEVICE)ENV_PLL_OFFSETTUNE_MONITOR") {
+	field(SCAN, "I/O Intr")
+	field(DTYP, "asynInt32")
+	field(INP, "@asyn($(PORT), 742)")
+	field(PINI, "YES")
+}
+
+record(longout, "$(DEVICE)ENV_PLL_OFFSETTUNE_SP") {
+	field(DTYP, "asynInt32")
+	field(OUT, "@asyn($(PORT), 742)")
+}
+
+record(longin, "$(DEVICE)ENV_PLL_COMPTUNE_MONITOR") {
+	field(SCAN, "I/O Intr")
+	field(DTYP, "asynInt32")
+	field(INP, "@asyn($(PORT), 743)")
+	field(PINI, "YES")
+}
+
+record(longout, "$(DEVICE)ENV_PLL_COMPTUNE_SP") {
+	field(DTYP, "asynInt32")
+	field(OUT, "@asyn($(PORT), 743)")
+}
+
+record(longin, "$(DEVICE)ENV_PLL_PHASEOFFS_MONITOR") {
+	field(SCAN, "I/O Intr")
+	field(DTYP, "asynInt32")
+	field(INP, "@asyn($(PORT), 744)")
+	field(PINI, "YES")
+}
+
+record(longout, "$(DEVICE)ENV_PLL_PHASEOFFS_SP") {
+	field(DTYP, "asynInt32")
+	field(OUT, "@asyn($(PORT), 744)")
+}
+
+record(longin, "$(DEVICE)ENV_PLL_MTUNLOCK_MONITOR") {
+	field(SCAN, "I/O Intr")
+	field(DTYP, "asynInt32")
+	field(INP, "@asyn($(PORT), 745)")
+	field(PINI, "YES")
+}
+
+record(longout, "$(DEVICE)ENV_PLL_MTUNLOCK_SP") {
+	field(DTYP, "asynInt32")
+	field(OUT, "@asyn($(PORT), 745)")
+}
+
+record(longin, "$(DEVICE)ENV_PLL_SYNCIN_MONITOR") {
+	field(SCAN, "I/O Intr")
+	field(DTYP, "asynInt32")
+	field(INP, "@asyn($(PORT), 746)")
+	field(PINI, "YES")
+}
+
+record(longout, "$(DEVICE)ENV_PLL_SYNCIN_SP") {
+	field(DTYP, "asynInt32")
+	field(OUT, "@asyn($(PORT), 746)")
+}
+
+record(longin, "$(DEVICE)ENV_PLL_STUNLOCK_MONITOR") {
+	field(SCAN, "I/O Intr")
+	field(DTYP, "asynInt32")
+	field(INP, "@asyn($(PORT), 747)")
+	field(PINI, "YES")
+}
+
+record(longout, "$(DEVICE)ENV_PLL_STUNLOCK_SP") {
+	field(DTYP, "asynInt32")
+	field(OUT, "@asyn($(PORT), 747)")
+}
+
+
+
+record(mbbi, "$(DEVICE)ENV_MC_PLL_MONITOR") {
+	field(SCAN, "I/O Intr")
+	field(DTYP, "asynInt32")
+	field(INP, "@asyn($(PORT), 750, 1.0)")
+	field(ZRVL, "0")
+	field(ONVL, "1")
+	field(ZRST, "UNLOCKED")
+	field(ONST, "LOCKED")
+	field(PINI, "YES")
+}
+
+record(mbbi, "$(DEVICE)ENV_SC_PLL_MONITOR") {
+	field(SCAN, "I/O Intr")
+	field(DTYP, "asynInt32")
+	field(INP, "@asyn($(PORT), 751, 1.0)")
+	field(ZRVL, "0")
+	field(ONVL, "1")
+	field(ZRST, "UNLOCKED")
+	field(ONST, "LOCKED")
+	field(PINI, "YES")
+}
+
+record(ai, "$(DEVICE)ENV_VOLTAGE0_MONITOR") {
+	field(SCAN, "10 second")
+	field(PINI, "YES")
+	field(DTYP, "asynInt32")
+	field(INP, "@asyn($(PORT), 760)")
+}
+
+record(ai, "$(DEVICE)ENV_VOLTAGE1_MONITOR") {
+	field(SCAN, "10 second")
+	field(PINI, "YES")
+	field(DTYP, "asynInt32")
+	field(INP, "@asyn($(PORT), 761)")
+}
+
+record(ai, "$(DEVICE)ENV_VOLTAGE2_MONITOR") {
+	field(SCAN, "10 second")
+	field(PINI, "YES")
+	field(DTYP, "asynInt32")
+	field(INP, "@asyn($(PORT), 762)")
+}
+
+record(ai, "$(DEVICE)ENV_VOLTAGE3_MONITOR") {
+	field(SCAN, "10 second")
+	field(PINI, "YES")
+	field(DTYP, "asynInt32")
+	field(INP, "@asyn($(PORT), 763)")
+}
+
+record(ai, "$(DEVICE)ENV_VOLTAGE4_MONITOR") {
+	field(SCAN, "10 second")
+	field(PINI, "YES")
+	field(DTYP, "asynInt32")
+	field(INP, "@asyn($(PORT), 764)")
+}
+
+record(ai, "$(DEVICE)ENV_VOLTAGE5_MONITOR") {
+	field(SCAN, "10 second")
+	field(PINI, "YES")
+	field(DTYP, "asynInt32")
+	field(INP, "@asyn($(PORT), 765)")
+}
+
+record(ai, "$(DEVICE)ENV_VOLTAGE6_MONITOR") {
+	field(SCAN, "10 second")
+	field(PINI, "YES")
+	field(DTYP, "asynInt32")
+	field(INP, "@asyn($(PORT), 766)")
+}
+
+record(ai, "$(DEVICE)ENV_VOLTAGE7_MONITOR") {
+	field(SCAN, "10 second")
+	field(PINI, "YES")
+	field(DTYP, "asynInt32")
+	field(INP, "@asyn($(PORT), 767)")
+}
+
+record(bi, "$(DEVICE)ENV_SAFPGA_ERR_MONITOR") {
+	field(FLNK, "$(DEVICE)ENV_SADRV_ERR_MONITOR")
+	field(INP, "$(DEVICE)ENV_ERROR_MONITOR.B1")
+	field(OSV, "MAJOR")
+	field(ZNAM, "NO ERROR")
+	field(ONAM, "ERROR")
+}
+
+record(bi, "$(DEVICE)ENV_DDFPGA_ERR_MONITOR") {
+	field(FLNK, "$(DEVICE)ENV_SAFPGA_ERR_MONITOR")
+	field(INP, "$(DEVICE)ENV_ERROR_MONITOR.B0")
+	field(OSV, "MAJOR")
+	field(ZNAM, "NO ERROR")
+	field(ONAM, "ERROR")
+	field(PINI, "YES")
+}
+
+record(bi, "$(DEVICE)ENV_SADRV_ERR_MONITOR") {
+	field(INP, "$(DEVICE)ENV_ERROR_MONITOR.B2")
+	field(OSV, "MAJOR")
+	field(ZNAM, "NO ERROR")
+	field(ONAM, "ERROR")
+}
+
+record(longin, "$(DEVICE)ENV_PLL_REPSEQN_MONITOR") {
+	field(SCAN, "I/O Intr")
+	field(DTYP, "asynInt32")
+	field(INP, "@asyn($(PORT), 768)")
+	field(PINI, "YES")
+}
+
+record(longin, "$(DEVICE)ENV_PLL_MTSEQN_MONITOR") {
+	field(SCAN, "I/O Intr")
+	field(DTYP, "asynInt32")
+	field(INP, "@asyn($(PORT), 769)")
+	field(PINI, "YES")
+}
+
+record(longin, "$(DEVICE)ENV_PLL_MTDAC_MONITOR") {
+	field(SCAN, "I/O Intr")
+	field(DTYP, "asynInt32")
+	field(INP, "@asyn($(PORT), 770)")
+	field(PINI, "YES")
+}
+
+record(longin, "$(DEVICE)ENV_PLL_MTPHASEERR_MONITOR") {
+	field(SCAN, "I/O Intr")
+	field(DTYP, "asynInt32")
+	field(INP, "@asyn($(PORT), 771)")
+	field(PINI, "YES")
+}
+
+record(longin, "$(DEVICE)ENV_PLL_MTFREQ_MONITOR") {
+	field(SCAN, "I/O Intr")
+	field(DTYP, "asynInt32")
+	field(INP, "@asyn($(PORT), 772)")
+	field(PINI, "YES")
+}
+
+record(longin, "$(DEVICE)ENV_PLL_MTLCKST_MONITOR") {
+	field(SCAN, "I/O Intr")
+	field(DTYP, "asynInt32")
+	field(INP, "@asyn($(PORT), 773)")
+	field(PINI, "YES")
+}
+
+record(longin, "$(DEVICE)ENV_PLL_MTSTATUS_MONITOR") {
+	field(SCAN, "I/O Intr")
+	field(DTYP, "asynInt32")
+	field(INP, "@asyn($(PORT), 774)")
+	field(PINI, "YES")
+}
+
+record(longin, "$(DEVICE)ENV_PLL_STSEQN_MONITOR") {
+	field(SCAN, "I/O Intr")
+	field(DTYP, "asynInt32")
+	field(INP, "@asyn($(PORT), 775)")
+	field(PINI, "YES")
+}
+
+record(longin, "$(DEVICE)ENV_PLL_STDAC_MONITOR") {
+	field(SCAN, "I/O Intr")
+	field(DTYP, "asynInt32")
+	field(INP, "@asyn($(PORT), 776)")
+	field(PINI, "YES")
+}
+
+record(longin, "$(DEVICE)ENV_PLL_STPHASEERR_MONITOR") {
+	field(SCAN, "I/O Intr")
+	field(DTYP, "asynInt32")
+	field(INP, "@asyn($(PORT), 777)")
+	field(PINI, "YES")
+}
+
+record(longin, "$(DEVICE)ENV_PLL_STFREQ_MONITOR") {
+	field(SCAN, "I/O Intr")
+	field(DTYP, "asynInt32")
+	field(INP, "@asyn($(PORT), 778)")
+	field(PINI, "YES")
+}
+
+record(longin, "$(DEVICE)ENV_PLL_STLCKST_MONITOR") {
+	field(SCAN, "I/O Intr")
+	field(DTYP, "asynInt32")
+	field(INP, "@asyn($(PORT), 779)")
+	field(PINI, "YES")
+}
+
+record(longin, "$(DEVICE)ENV_PLL_STSTATUS_MONITOR") {
+	field(SCAN, "I/O Intr")
+	field(DTYP, "asynInt32")
+	field(INP, "@asyn($(PORT), 780)")
+	field(PINI, "YES")
+}
+
+###############################################################################
+#                     ADC single pass environment PVs
+###############################################################################
+
+record(longin, "$(DEVICE)ENV_ADCSP_THRESHOLD_MONITOR") {
+	field(SCAN, "I/O Intr")
+	field(DTYP, "asynInt32")
+	field(INP, "@asyn($(PORT), 781)")
+	field(PINI, "YES")
+}
+record(longout, "$(DEVICE)ENV_ADCSP_THRESHOLD_SP") {
+	field(DTYP, "asynInt32")
+	field(OUT, "@asyn($(PORT), 781)")
+}
+
+record(longin, "$(DEVICE)ENV_ADCSP_NBEFORE_MONITOR") {
+	field(SCAN, "I/O Intr")
+	field(DTYP, "asynInt32")
+	field(INP, "@asyn($(PORT), 782)")
+	field(PINI, "YES")
+}
+record(longout, "$(DEVICE)ENV_ADCSP_NBEFORE_SP") {
+	field(DTYP, "asynInt32")
+	field(OUT, "@asyn($(PORT), 782)")
+}
+
+record(longin, "$(DEVICE)ENV_ADCSP_NAFTER_MONITOR") {
+	field(SCAN, "I/O Intr")
+	field(DTYP, "asynInt32")
+	field(INP, "@asyn($(PORT), 783)")
+	field(PINI, "YES")
+}
+record(longout, "$(DEVICE)ENV_ADCSP_NAFTER_SP") {
+	field(DTYP, "asynInt32")
+	field(OUT, "@asyn($(PORT), 783)")
+}
+
+###############################################################################
+#                     Spike removal environment PVs
+###############################################################################
+
+record(longin, "$(DEVICE)ENV_SR_ENABLE_MONITOR") {
+	field(SCAN, "I/O Intr")
+	field(DTYP, "asynInt32")
+	field(INP, "@asyn($(PORT), 790)")
+	field(PINI, "YES")
+}
+
+record(longout, "$(DEVICE)ENV_SR_ENABLE_SP") {
+	field(DTYP, "asynInt32")
+	field(OUT, "@asyn($(PORT), 790)")
+}
+
+record(longin, "$(DEVICE)ENV_SR_CSPI_ENABLE_MONITOR") {
+	field(SCAN, "I/O Intr")
+	field(DTYP, "asynInt32")
+	field(INP, "@asyn($(PORT), 791)")
+	field(PINI, "YES")
+}
+
+record(longout, "$(DEVICE)ENV_SR_CSPI_ENABLE_SP") {
+	field(DTYP, "asynInt32")
+	field(OUT, "@asyn($(PORT), 791)")
+}
+
+record(longin, "$(DEVICE)ENV_SR_AVERAGING_STOP_MONITOR") {
+	field(SCAN, "I/O Intr")
+	field(DTYP, "asynInt32")
+	field(INP, "@asyn($(PORT), 792)")
+	field(PINI, "YES")
+}
+
+record(longout, "$(DEVICE)ENV_SR_AVERAGING_STOP_SP") {
+	field(DTYP, "asynInt32")
+	field(OUT, "@asyn($(PORT), 792)")
+}
+
+record(longin, "$(DEVICE)ENV_SR_AVERAGING_WINDOW_MONITOR") {
+	field(SCAN, "I/O Intr")
+	field(DTYP, "asynInt32")
+	field(INP, "@asyn($(PORT), 793)")
+	field(PINI, "YES")
+}
+
+record(longout, "$(DEVICE)ENV_SR_AVERAGING_WINDOW_SP") {
+	field(DTYP, "asynInt32")
+	field(OUT, "@asyn($(PORT), 793)")
+}
+
+record(longin, "$(DEVICE)ENV_SR_START_MONITOR") {
+	field(SCAN, "I/O Intr")
+	field(DTYP, "asynInt32")
+	field(INP, "@asyn($(PORT), 794)")
+	field(PINI, "YES")
+}
+
+record(longout, "$(DEVICE)ENV_SR_START_SP") {
+	field(DTYP, "asynInt32")
+	field(OUT, "@asyn($(PORT), 794)")
+}
+
+record(longin, "$(DEVICE)ENV_SR_WINDOW_MONITOR") {
+	field(SCAN, "I/O Intr")
+	field(DTYP, "asynInt32")
+	field(INP, "@asyn($(PORT), 795)")
+	field(PINI, "YES")
+}
+
+record(longout, "$(DEVICE)ENV_SR_WINDOW_SP") {
+	field(DTYP, "asynInt32")
+	field(OUT, "@asyn($(PORT), 795)")
+}
+
+###############################################################################
+#                             MAX ADC
+###############################################################################
+
+record(longin, "$(DEVICE)ENV_MAX_ADC_MONITOR") {
+	field(SCAN, "1 second")
+	field(DTYP, "asynInt32")
+	field(INP, "@asyn($(PORT), 796)")
+	field(PINI, "YES")
+}
+
+###############################################################################
+#                       Post Mortem triggering
+###############################################################################
+
+record(mbbi, "$(DEVICE)ENV_PM_MODE_MONITOR") {
+	field(SCAN, "I/O Intr")
+	field(DTYP, "asynInt32")
+	field(ZRVL, "0")
+	field(ONVL, "1")
+	field(TWVL, "2")
+	field(ZRST, "EXTERNAL")
+	field(ONST, "INTERNAL")
+	field(TWST, "POSITION")
+	field(INP, "@asyn($(PORT), 797)")
+	field(PINI, "YES")
+}
+
+record(mbbo, "$(DEVICE)ENV_PM_MODE_SP") {
+	field(DTYP, "asynInt32")
+	field(OUT, "@asyn($(PORT), 797)")
+	field(ZRVL, "0")
+	field(ONVL, "1")
+	field(TWVL, "2")
+	field(ZRST, "EXTERNAL")
+	field(ONST, "INTERNAL")
+	field(TWST, "POSITION")
+}
+
+record(longin, "$(DEVICE)ENV_PM_X_LOW_MONITOR") {
+	field(SCAN, "I/O Intr")
+	field(DTYP, "asynInt32")
+	field(INP, "@asyn($(PORT), 798)")
+	field(PINI, "YES")
+}
+
+record(longout, "$(DEVICE)ENV_PM_X_LOW_SP") {
+	field(DTYP, "asynInt32")
+	field(OUT, "@asyn($(PORT), 798)")
+}
+
+record(longin, "$(DEVICE)ENV_PM_X_HIGH_MONITOR") {
+	field(SCAN, "I/O Intr")
+	field(DTYP, "asynInt32")
+	field(INP, "@asyn($(PORT), 799)")
+	field(PINI, "YES")
+}
+
+record(longout, "$(DEVICE)ENV_PM_X_HIGH_SP") {
+	field(DTYP, "asynInt32")
+	field(OUT, "@asyn($(PORT), 799)")
+}
+
+record(longin, "$(DEVICE)ENV_PM_Y_LOW_MONITOR") {
+	field(SCAN, "I/O Intr")
+	field(DTYP, "asynInt32")
+	field(INP, "@asyn($(PORT), 800)")
+	field(PINI, "YES")
+}
+
+record(longout, "$(DEVICE)ENV_PM_Y_LOW_SP") {
+	field(DTYP, "asynInt32")
+	field(OUT, "@asyn($(PORT), 800)")
+}
+
+record(longin, "$(DEVICE)ENV_PM_Y_HIGH_MONITOR") {
+	field(SCAN, "I/O Intr")
+	field(DTYP, "asynInt32")
+	field(INP, "@asyn($(PORT), 801)")
+	field(PINI, "YES")
+}
+
+record(longout, "$(DEVICE)ENV_PM_Y_HIGH_SP") {
+	field(DTYP, "asynInt32")
+	field(OUT, "@asyn($(PORT), 801)")
+}
+
+record(longin, "$(DEVICE)ENV_PM_OF_LIMIT_MONITOR") {
+	field(SCAN, "I/O Intr")
+	field(DTYP, "asynInt32")
+	field(INP, "@asyn($(PORT), 802)")
+	field(PINI, "YES")
+}
+
+record(longout, "$(DEVICE)ENV_PM_OF_LIMIT_SP") {
+	field(DTYP, "asynInt32")
+	field(OUT, "@asyn($(PORT), 802)")
+}
+
+record(longin, "$(DEVICE)ENV_PM_OF_DUR_MONITOR") {
+	field(SCAN, "I/O Intr")
+	field(DTYP, "asynInt32")
+	field(INP, "@asyn($(PORT), 803)")
+	field(PINI, "YES")
+}
+
+record(longout, "$(DEVICE)ENV_PM_OF_DUR_SP") {
+	field(DTYP, "asynInt32")
+	field(OUT, "@asyn($(PORT), 803)")
+}
+
+record(bo, "$(DEVICE)ENV_SET_POSTMORTEM_PARAM_CMD") {
+	field(DESC, "Sets PM parameters")
+	field(DTYP, "asynUInt32Digital")
+	field(OUT, "@asynMask($(PORT), 804, 0x1, 1.0)")
+}
+
+###############################################################################
+#                       Post Mortem decimation
+###############################################################################
+
+record(longin, "$(DEVICE)ENV_PMDEC_MONITOR") {
+	field(SCAN, "I/O Intr")
+	field(DTYP, "asynInt32")
+	field(INP, "@asyn($(PORT), 805)")
+	field(PINI, "YES")
+}
+
+record(longout, "$(DEVICE)ENV_PMDEC_SP") {
+	field(DTYP, "asynInt32")
+	field(OUT, "@asyn($(PORT), 805)")
+}
