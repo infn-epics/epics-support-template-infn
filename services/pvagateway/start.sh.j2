@@ -21,6 +21,23 @@ options="{% for p in params %}{% if p.name != 'addr_list' %} -{{ p.name }} {{ p.
 options=""
 {% endif %}
 
+# Keep only name servers that resolve. pvxs >= 1.5.4 aborts the whole client
+# ("Address family not supported by protocol") if one of them does not
+# resolve, e.g. an IOC that is configured but not deployed. A skipped IOC is
+# picked up at the next gateway restart. IPv6 literals are kept as they are.
+ns_ok=""
+for ns in $EPICS_PVA_NAME_SERVERS; do
+  case "$ns" in
+    \[*|*:*:*) ns_ok="$ns_ok $ns"; continue ;;
+  esac
+  if getent hosts "${ns%:*}" >/dev/null 2>&1; then
+    ns_ok="$ns_ok $ns"
+  else
+    echo "Skipping name server $ns: does not resolve"
+  fi
+done
+export EPICS_PVA_NAME_SERVERS="${ns_ok# }"
+
 #export EPICS_PVA_ADDR_LIST $EPICS_CA_ADDR_LIST
 # Generate JSON content
 JSON_CONTENT=$(cat <<EOF
