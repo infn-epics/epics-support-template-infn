@@ -172,6 +172,7 @@ record(fanout, "$(PREFIX,undefined):AI$(IDX):FANOUT") {
 	field(LNK2, "$(PV_STATS,undefined)")
 	field(LNK3, "$(PREFIX,undefined):AI$(IDX):AVG")
 	field(LNK4, "$(PREFIX,undefined):AI$(IDX):INTEG_MEAN")
+	field(LNK5, "$(PREFIX,undefined):AI$(IDX):INT_DT")
 }
 
 record(calc, "$(PREFIX,undefined):AI$(IDX):CNT"){
@@ -214,13 +215,13 @@ record(longin,  "$(PREFIX,undefined):AI$(IDX):TRGCNTLCK"){
 	field(VAL,  "0")
 }
 
-# The required native 10-depth average buffer trace block
+# 10-shot averaged trace, for display only: the charge is computed on every
+# trigger from ROI (see FANOUT.LNK5)
 record(compress, "$(PREFIX,undefined):AI$(IDX):AVG"){
 	field(INP,  "$(PREFIX,undefined):AI$(IDX)")
 	field(ALG,  "Average")
 	field(NSAM, "$(BUFSIZE,undefined)")
 	field(N,    "10")
-	field(FLNK, "$(PREFIX,undefined):AI$(IDX):INT_DT")
 }
 
 # Mean of the full averaged trace (scalar), used to derive the signal integral
@@ -312,7 +313,7 @@ record(ao, "$(PREFIX,undefined):AI$(IDX):SET_END_IDX") {
 }
 
 record(ao, "$(PREFIX,undefined):K_OFFSET_CALC") {
-	field(DESC, "Calibration constant (replaces hardcoded 2.5 in CHARGE_FINAL)")
+	field(DESC, "Charge calibration constant")
 	field(VAL,  "5")
 	field(PINI, "YES")
 	field(PREC, "4")
@@ -364,7 +365,7 @@ record(calcout, "$(PREFIX,undefined):AI$(IDX):INT_BASE_PUSH_INDX") {
 }
 
 record(calcout, "$(PREFIX,undefined):AI$(IDX):INT_BASE_PUSH_NELM") {
-	field(DESC, "Push baseline window length into subArray")
+	field(DESC, "Push baseline length into subArray")
 	field(INPA, "$(PREFIX,undefined):AI$(IDX):INT_BASE_WSIZE NPP")
 	field(CALC, "A")
 	field(OUT,  "$(PREFIX,undefined):AI$(IDX):INT_BASE.NELM NPP")
@@ -372,7 +373,7 @@ record(calcout, "$(PREFIX,undefined):AI$(IDX):INT_BASE_PUSH_NELM") {
 }
 
 record(calcout, "$(PREFIX,undefined):AI$(IDX):INT_BASE_PUSH_AVGN") {
-	field(DESC, "Push baseline window length into compress N")
+	field(DESC, "Push baseline length into compress N")
 	field(INPA, "$(PREFIX,undefined):AI$(IDX):INT_BASE_WSIZE NPP")
 	field(CALC, "A")
 	field(OUT,  "$(PREFIX,undefined):AI$(IDX):INT_BASE_AVG.N NPP")
@@ -382,7 +383,7 @@ record(calcout, "$(PREFIX,undefined):AI$(IDX):INT_BASE_PUSH_AVGN") {
 # 2b. Slice baseline window (INDX/NELM set dynamically by push chain above) (points 700 to 749)
 record(subArray, "$(PREFIX,undefined):AI$(IDX):INT_BASE") {
 	field(DESC, "Slice baseline reference window")
-	field(INP,  "$(PREFIX,undefined):AI$(IDX):AVG NPP")
+	field(INP,  "$(PREFIX,undefined):AI$(IDX):ROI NPP")
 	field(FTVL, "DOUBLE")
 	field(MALM, "2048")
 	field(INDX, "100")
@@ -414,7 +415,7 @@ record(calcout, "$(PREFIX,undefined):AI$(IDX):INT_PUSH_INDX") {
 	field(DESC, "Push array index location")
 	field(INPA, "$(PREFIX,undefined):AI$(IDX):SET_START_IDX NPP")
 	field(CALC, "NINT(A)")
-	field(OUT,  "$(PREFIX,undefined):AI$(IDX):SLICED_WAVE.INDX PP")
+	field(OUT,  "$(PREFIX,undefined):AI$(IDX):SLICED_WAVE.INDX NPP")
 	field(FLNK, "$(PREFIX,undefined):AI$(IDX):INT_PUSH_NELM")
 }
 
@@ -423,7 +424,7 @@ record(calcout, "$(PREFIX,undefined):AI$(IDX):INT_PUSH_NELM") {
 	field(DESC, "Push array element count")
 	field(INPA, "$(PREFIX,undefined):AI$(IDX):INT_WSIZE NPP")
 	field(CALC, "A")
-	field(OUT,  "$(PREFIX,undefined):AI$(IDX):SLICED_WAVE.NELM PP")
+	field(OUT,  "$(PREFIX,undefined):AI$(IDX):SLICED_WAVE.NELM NPP")
 	field(FLNK, "$(PREFIX,undefined):AI$(IDX):INT_PUSH_SUMN")
 }
 
@@ -439,7 +440,7 @@ record(calcout, "$(PREFIX,undefined):AI$(IDX):INT_PUSH_SUMN") {
 # 8. Extract waveform array region dynamically
 record(subArray, "$(PREFIX,undefined):AI$(IDX):SLICED_WAVE") {
 	field(DESC, "Slice Bunch Window Chunk")
-	field(INP,  "$(PREFIX,undefined):AI$(IDX):AVG NPP")
+	field(INP,  "$(PREFIX,undefined):AI$(IDX):ROI NPP")
 	field(FTVL, "DOUBLE")
 	field(MALM, "2059")
 	field(FLNK, "$(PREFIX,undefined):AI$(IDX):SUM_WAVE")
@@ -474,7 +475,7 @@ record(ao, "$(PREFIX,undefined):AI$(IDX):USER_OFFSET") {
 
 # 10. Final Scaled Database Math
 record(calc, "$(PREFIX,undefined):AI$(IDX):CHARGE_FINAL") {
-	field(DESC, "True Integrated Charge")
+	field(DESC, "Integrated charge, single shot")
 	field(INPA, "$(PREFIX,undefined):AI$(IDX):SUM_WAVE NPP")
 	field(INPB, "$(PREFIX,undefined):AI$(IDX):INT_WSIZE NPP")
 	field(INPC, "$(PREFIX,undefined):AI$(IDX):INT_BASE_AVG NPP")
@@ -484,6 +485,18 @@ record(calc, "$(PREFIX,undefined):AI$(IDX):CHARGE_FINAL") {
 	field(INPG, "$(PREFIX,undefined):AI$(IDX):BASELINE_ENBL NPP")
 	field(INPH, "$(PREFIX,undefined):AI$(IDX):USER_OFFSET NPP")
 	field(CALC, "((A-C*G-E)*B)*D*1e12/F+H")
+	field(EGU,  "pC")
+	field(PREC, "4")
+	field(FLNK, "$(PREFIX,undefined):AI$(IDX):CHARGE_AVG")
+}
+
+# Average of the last 10 single-shot charges
+record(compress, "$(PREFIX,undefined):AI$(IDX):CHARGE_AVG") {
+	field(DESC, "Integrated charge, 10-shot average")
+	field(INP,  "$(PREFIX,undefined):AI$(IDX):CHARGE_FINAL NPP")
+	field(ALG,  "N to 1 Average")
+	field(NSAM, "1")
+	field(N,    "10")
 	field(EGU,  "pC")
 	field(PREC, "4")
 	field(FLNK, "$(PREFIX,undefined):AI$(IDX):INT_GRAPH_SLICE")
@@ -511,7 +524,7 @@ record(subArray, "$(PREFIX,undefined):AI$(IDX):INT_GRAPH_SLICE") {
 record(compress, "$(PREFIX,undefined):AI$(IDX):INT_ARRAY_OUT") {
 	field(DESC, "Accumulated Integral Profile Array")
 	field(INP,  "$(PREFIX,undefined):AI$(IDX):INT_GRAPH_SLICE NPP")
-	field(ALG,  "N to 1 Low Pass Filter") 
+	field(ALG,  "N to 1 Average") 
 	field(NSAM, "2059")
 	field(N,    "1")
 	field(EGU,  "pC")
